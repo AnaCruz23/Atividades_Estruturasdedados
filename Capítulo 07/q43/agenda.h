@@ -1,0 +1,32 @@
+#ifndef AGENDA_H
+#define AGENDA_H
+
+/* ---------- Q41: tipo Missao ---------- */
+typedef struct {
+    int id;              /* chave unica da missao */
+    char titulo[50];
+    int prioridade;      /* 1 (baixa) a 5 (alta) */
+} Missao;
+
+Missao missao_criar(int id, const char *titulo, int prioridade);
+void   missao_exibir(const Missao *m);
+
+/* ---------- Q42: tipo opaco (nos ficam escondidos no .c) ---------- */
+typedef struct Agenda Agenda;
+
+/*
+ * Convencao de retorno das operacoes:
+ *   1  = sucesso
+ *   0  = nao encontrado / operacao impossivel (lista nao muda)
+ *  -1  = erro (falha de alocacao, dado invalido ou de arquivo)
+ */
+
+/* Q42: cria a lista vazia e insere no inicio */
+Agenda *agenda_criar(void);
+int agenda_inserir_inicio(Agenda *a, Missao m);
+
+/* Q43: exibe a lista e insere no fim */
+void agenda_exibir(const Agenda *a);
+int  agenda_inserir_fim(Agenda *a, Missao m);
+
+#endif

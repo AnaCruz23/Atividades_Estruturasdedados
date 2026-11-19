@@ -1,0 +1,66 @@
+#include <stdio.h>
+#include "agenda.h"
+
+static Missao ler_missao(void) {
+    int id, prio;
+    char titulo[50];
+    printf("ID: ");
+    scanf("%d", &id);
+    printf("Titulo: ");
+    scanf(" %49[^\n]", titulo);
+    printf("Prioridade (1-5): ");
+    scanf("%d", &prio);
+    return missao_criar(id, titulo, prio);
+}
+
+static void mostrar_resultado(int r) {
+    if (r == 1) printf("Operacao realizada.\n");
+    else if (r == 0) printf("Nao foi possivel (referencia ausente / lista vazia / recusado).\n");
+    else printf("Erro (dados invalidos, arquivo ou memoria).\n");
+}
+
+static void menu(void) {
+    printf("\n--- AGENDA DE MISSOES ---\n"
+           " 1 - Inserir no inicio\n"
+           " 2 - Inserir no fim\n"
+           " 3 - Exibir agenda\n"
+           " 0 - Sair\n"
+           "Opcao: ");
+}
+
+int main(void) {
+    Agenda *ag = agenda_criar();
+    if (ag == NULL) {
+        printf("Sem memoria.\n");
+        return 1;
+    }
+
+    int op;
+    Missao m;
+
+    do {
+        menu();
+        if (scanf("%d", &op) != 1) break;
+
+        switch (op) {
+        case 1:
+            m = ler_missao();
+            mostrar_resultado(agenda_inserir_inicio(ag, m));
+            break;
+        case 2:
+            m = ler_missao();
+            mostrar_resultado(agenda_inserir_fim(ag, m));
+            break;
+        case 3:
+            agenda_exibir(ag);
+            break;
+        case 0:
+            break;
+        default:
+            printf("Opcao invalida.\n");
+        }
+    } while (op != 0);
+
+    /* (a liberacao da agenda ao encerrar sera implementada na Q48) */
+    return 0;
+}
